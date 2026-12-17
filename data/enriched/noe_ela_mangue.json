@@ -1,5 +1,12 @@
 {
+  "player_name": "Noé Ela Mangue",
+  "player_id": 349594,
+  "position": "Center Forward",
   "matches_analyzed": 1,
+  "minutes_played": 15,
+  "competitions": [
+    "AFCON 2023"
+  ],
   "goals": 0,
   "xg_total": 0.0,
   "xg_per90": 0.0,
@@ -18,16 +25,17 @@
   "passes_final_third_per90": 0.0,
   "progressive_carries": 0,
   "progressive_carries_per90": 0.0,
-  "carry_distance_total": 0.0,
+  "carry_distance_total": 0,
   "carry_distance_per90": 0.0,
   "pressures": 1,
-  "pressures_per90": 1.0,
+  "pressures_per90": 6.09,
   "duels_total": 0,
   "duels_won": 0,
-  "duel_win_pct": 0.0,
+  "duel_win_pct": null,
   "interceptions": 0,
   "interceptions_per90": 0.0,
+  "tackles": 0,
+  "tackles_per90": 0.0,
   "ball_recoveries": 0,
-  "ball_recoveries_per90": 0.0,
-  "player_name": "Noé Ela Mangue"
+  "ball_recoveries_per90": 0.0
 }

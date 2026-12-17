@@ -1,5 +1,12 @@
 {
+  "player_name": "Tarryn Allarakhia",
+  "player_id": 19426,
+  "position": "Left Wing",
   "matches_analyzed": 1,
+  "minutes_played": 38,
+  "competitions": [
+    "AFCON 2023"
+  ],
   "goals": 0,
   "xg_total": 0.0,
   "xg_per90": 0.0,
@@ -14,20 +21,21 @@
   "pass_completion_pct": 75.0,
   "progressive_passes": 0,
   "progressive_passes_per90": 0.0,
-  "passes_final_third": 1,
-  "passes_final_third_per90": 1.0,
+  "passes_final_third": 0,
+  "passes_final_third_per90": 0.0,
   "progressive_carries": 1,
-  "progressive_carries_per90": 1.0,
-  "carry_distance_total": 21.9,
-  "carry_distance_per90": 21.9,
+  "progressive_carries_per90": 2.4,
+  "carry_distance_total": 20,
+  "carry_distance_per90": 48.04,
   "pressures": 9,
-  "pressures_per90": 9.0,
+  "pressures_per90": 21.6,
   "duels_total": 0,
   "duels_won": 0,
-  "duel_win_pct": 0.0,
+  "duel_win_pct": null,
   "interceptions": 0,
   "interceptions_per90": 0.0,
+  "tackles": 0,
+  "tackles_per90": 0.0,
   "ball_recoveries": 0,
-  "ball_recoveries_per90": 0.0,
-  "player_name": "Tarryn Allarakhia"
+  "ball_recoveries_per90": 0.0
 }

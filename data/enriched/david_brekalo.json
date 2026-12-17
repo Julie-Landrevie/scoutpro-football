@@ -1,5 +1,12 @@
 {
+  "player_name": "David Brekalo",
+  "player_id": 101806,
+  "position": "Left Center Back",
   "matches_analyzed": 2,
+  "minutes_played": 7,
+  "competitions": [
+    "Euro 2024"
+  ],
   "goals": 0,
   "xg_total": 0.0,
   "xg_per90": 0.0,
@@ -12,13 +19,13 @@
   "passes_total": 1,
   "passes_completed": 0,
   "pass_completion_pct": 0.0,
-  "progressive_passes": 1,
-  "progressive_passes_per90": 0.5,
+  "progressive_passes": 0,
+  "progressive_passes_per90": 0.0,
   "passes_final_third": 0,
   "passes_final_third_per90": 0.0,
   "progressive_carries": 0,
   "progressive_carries_per90": 0.0,
-  "carry_distance_total": 0.0,
+  "carry_distance_total": 0,
   "carry_distance_per90": 0.0,
   "pressures": 0,
   "pressures_per90": 0.0,
@@ -27,7 +34,8 @@
   "duel_win_pct": 0.0,
   "interceptions": 0,
   "interceptions_per90": 0.0,
+  "tackles": 0,
+  "tackles_per90": 0.0,
   "ball_recoveries": 0,
-  "ball_recoveries_per90": 0.0,
-  "player_name": "David Brekalo"
+  "ball_recoveries_per90": 0.0
 }

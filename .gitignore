@@ -7,3 +7,6 @@ venv/
 *.egg-info/
 .DS_Store
 .streamlit/secrets.toml
+
+# Données brutes StatsBomb (retéléchargées par construire_feminin.py)
+donnees_statsbomb/

@@ -1,5 +1,12 @@
 {
+  "player_name": "Lucas Calodat",
+  "player_id": 162065,
+  "position": "Right Back",
   "matches_analyzed": 1,
+  "minutes_played": 8,
+  "competitions": [
+    "Ligue 1 2021/22"
+  ],
   "goals": 0,
   "xg_total": 0.0,
   "xg_per90": 0.0,
@@ -16,18 +23,19 @@
   "progressive_passes_per90": 0.0,
   "passes_final_third": 0,
   "passes_final_third_per90": 0.0,
-  "progressive_carries": 1,
-  "progressive_carries_per90": 1.0,
-  "carry_distance_total": 8.4,
-  "carry_distance_per90": 8.4,
+  "progressive_carries": 0,
+  "progressive_carries_per90": 0.0,
+  "carry_distance_total": 8,
+  "carry_distance_per90": 86.06,
   "pressures": 1,
-  "pressures_per90": 1.0,
+  "pressures_per90": 11.25,
   "duels_total": 0,
   "duels_won": 0,
-  "duel_win_pct": 0.0,
+  "duel_win_pct": null,
   "interceptions": 0,
   "interceptions_per90": 0.0,
+  "tackles": 0,
+  "tackles_per90": 0.0,
   "ball_recoveries": 0,
-  "ball_recoveries_per90": 0.0,
-  "player_name": "Lucas Calodat"
+  "ball_recoveries_per90": 0.0
 }

@@ -1,0 +1,15 @@
+{
+  "_mode_d_emploi": "Copier ce fichier sous le nom <player_id>.json (identifiant StatsBomb, affiché dans l'application). N'écrire que ce qui a été observé en vidéo. Chaque force et chaque axe : un titre de 2 à 4 mots, puis 2 ou 3 phrases d'observation.",
+  "auteur": "Julie Landrevie",
+  "date": "",
+  "matchs_vus": "",
+  "style": [],
+  "forces": [
+    {"titre": "", "texte": ""}
+  ],
+  "axes": [
+    {"titre": "", "texte": ""}
+  ],
+  "niveau": "",
+  "projection": ""
+}

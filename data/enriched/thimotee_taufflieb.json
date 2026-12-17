@@ -1,5 +1,12 @@
 {
+  "player_name": "Thimotee Taufflieb",
+  "player_id": 7264,
+  "position": "Right Center Midfield",
   "matches_analyzed": 1,
+  "minutes_played": 5,
+  "competitions": [
+    "Ligue 1 2015/16"
+  ],
   "goals": 0,
   "xg_total": 0.0,
   "xg_per90": 0.0,
@@ -18,16 +25,17 @@
   "passes_final_third_per90": 0.0,
   "progressive_carries": 0,
   "progressive_carries_per90": 0.0,
-  "carry_distance_total": 12.6,
-  "carry_distance_per90": 12.6,
+  "carry_distance_total": 12,
+  "carry_distance_per90": 190.74,
   "pressures": 1,
-  "pressures_per90": 1.0,
+  "pressures_per90": 16.57,
   "duels_total": 2,
   "duels_won": 0,
   "duel_win_pct": 0.0,
   "interceptions": 0,
   "interceptions_per90": 0.0,
+  "tackles": 0,
+  "tackles_per90": 0.0,
   "ball_recoveries": 0,
-  "ball_recoveries_per90": 0.0,
-  "player_name": "Thimotee Taufflieb"
+  "ball_recoveries_per90": 0.0
 }

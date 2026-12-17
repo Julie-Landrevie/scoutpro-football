@@ -15,6 +15,22 @@ from jl_ui import C, footer, fr_num, header, kpi, note, plotly_style, setup, t
 
 setup("ScoutPro — Julie Landrevie", "ScoutPro — Julie Landrevie", icon="⚽")
 
+# ── VUE : FOOTBALL FÉMININ OU MASCULIN ──────────────────────────────────────
+# Deux référentiels séparés : une joueuse n'est jamais comparée à des joueurs.
+# Lien direct : ?vue=masculin (par défaut : football féminin).
+VUES = {"feminin": ("Football féminin", "Women’s football"), "masculin": ("Football masculin", "Men’s football")}
+if "vue" not in st.session_state:
+    st.session_state.vue = "masculin" if st.query_params.get("vue") == "masculin" else "feminin"
+st.sidebar.radio(t("Vue", "View"), list(VUES), key="vue", format_func=lambda v: t(*VUES[v]), horizontal=True)
+if st.session_state.vue == "masculin":
+    st.query_params["vue"] = "masculin"
+elif "vue" in st.query_params:
+    del st.query_params["vue"]
+if st.session_state.vue == "feminin":
+    import feminin_app  # noqa: E402
+    feminin_app.render()
+    st.stop()
+
 import numpy as np  # noqa: E402,F401
 import pandas as pd  # noqa: E402
 import plotly.graph_objects as go  # noqa: E402
@@ -313,7 +329,7 @@ elif transfer_sel == "low":
 filtered = df[mask].reset_index(drop=True)
 
 
-header("ScoutPro", t("Fiches de scouting par poste à partir des données ouvertes StatsBomb : attributs, profil tactique, "
+header("ScoutPro · " + t("football masculin", "men’s football"), t("Fiches de scouting par poste à partir des données ouvertes StatsBomb : attributs, profil tactique, "
                      "comparaison et rapport détaillé.",
                      "Scouting cards by position from StatsBomb open data: attributes, tactical profile, comparison and "
                      "detailed report."))
@@ -522,27 +538,30 @@ with col_detail:
             e = enriched
             pct = e.get("percentiles", {})
             n_matches = e.get("matches_analyzed", "—")
-            note(t(f"<b>Rapport : données réelles StatsBomb</b>. Statistiques avancées calculées action par action sur "
-                   f"<b>{n_matches} matchs</b> des données ouvertes (passes progressives, pressions, interceptions, xG, conduites…), "
-                   "contrairement aux scores modélisés de l’onglet Attributs.",
-                   f"<b>Report: real StatsBomb data</b>. Advanced stats computed action by action over <b>{n_matches} matches</b> "
-                   "of the open data (progressive passes, pressures, interceptions, xG, carries…), unlike the modelled scores of "
-                   "the Attributes tab."))
+            n_min = fr_num(e.get("minutes_played", 0), 0)
+            note(t(f"<b>Rapport : données réelles StatsBomb</b>. Statistiques calculées action par action sur "
+                   f"<b>{n_matches} matchs ({n_min} minutes jouées)</b> des données ouvertes, ramenées à 90 minutes de jeu réel. "
+                   "xA : xG des tirs qui suivent sa passe. Percentiles : joueurs du même groupe de postes à 900 minutes ou plus. "
+                   "Contrairement aux scores modélisés de l’onglet Attributs.",
+                   f"<b>Report: real StatsBomb data</b>. Stats computed action by action over <b>{n_matches} matches "
+                   f"({n_min} minutes played)</b> of the open data, scaled to 90 minutes of actual playing time. xA: xG of the "
+                   "shots that follow his pass. Percentiles: players in the same position group with 900+ minutes. Unlike the "
+                   "modelled scores of the Attributes tab."))
 
             st.markdown(f"#### {t('Statistiques avancées par 90 minutes', 'Advanced stats per 90 minutes')}")
             r = st.columns(6)
-            kpi(r[0], num(e.get("progressive_passes_per90")), t("Passes prog./90", "Prog. passes/90"))
-            kpi(r[1], num(e.get("progressive_carries_per90")), t("Conduites prog./90", "Prog. carries/90"))
-            kpi(r[2], num(e.get("passes_final_third_per90")), t("Passes dernier tiers/90", "Final-third passes/90"))
-            kpi(r[3], num(e.get("pressures_per90")), t("Pressions/90", "Pressures/90"))
-            kpi(r[4], num(e.get("interceptions_per90")), t("Interceptions/90", "Interceptions/90"))
-            kpi(r[5], num(e.get("ball_recoveries_per90")), t("Récupérations/90", "Recoveries/90"))
+            kpi(r[0], num(e.get("progressive_passes_per90"), 1), t("Passes prog./90", "Prog. passes/90"))
+            kpi(r[1], num(e.get("progressive_carries_per90"), 1), t("Conduites prog./90", "Prog. carries/90"))
+            kpi(r[2], num(e.get("passes_final_third_per90"), 1), t("Passes dernier tiers/90", "Final-third passes/90"))
+            kpi(r[3], num(e.get("pressures_per90"), 1), t("Pressions/90", "Pressures/90"))
+            kpi(r[4], num(e.get("interceptions_per90"), 1), t("Interceptions/90", "Interceptions/90"))
+            kpi(r[5], num(e.get("ball_recoveries_per90"), 1), t("Récupérations/90", "Recoveries/90"))
             st.write("")
             r = st.columns(6)
             kpi(r[0], num(e.get("xg_total")), t("xG total", "Total xG"))
             kpi(r[1], num(e.get("xg_per90")), "xG/90")
             kpi(r[2], num(e.get("xA_per90")), "xA/90")
-            kpi(r[3], num(e.get("key_passes_per90")), t("Passes clés/90", "Key passes/90"))
+            kpi(r[3], num(e.get("key_passes_per90"), 1), t("Passes clés/90", "Key passes/90"))
             pc, dw = e.get('pass_completion_pct'), e.get('duel_win_pct')
             kpi(r[4], fr_num(pc, 1, pct=True) if pc is not None else "—", t("Passes réussies", "Pass completion"))
             kpi(r[5], fr_num(dw, 1, pct=True) if dw is not None else "—", t("Duels gagnés", "Duels won"))
@@ -576,12 +595,13 @@ with col_detail:
                                    ("xG/90", pct.get("pct_xg_per90")),
                                    (t("Passes clés/90", "Key passes/90"), pct.get("pct_key_passes_per90")),
                                    (t("Passes réussies", "Pass completion"), pct.get("pct_pass_completion_pct"))]
-                    bar_rows([(lab, v) for lab, v in pct_display if v is not None], suffix=t("e", "th"))
+                    bar_rows([(lab, max(v, 1)) for lab, v in pct_display if v is not None], suffix=t("e", "th"))
                     if e.get("percentile_group"):
                         st.caption(t(f"Groupe de comparaison : {e.get('percentile_group')} ({e.get('percentile_sample_size', '—')} profils).",
                                      f"Comparison group: {e.get('percentile_group')} ({e.get('percentile_sample_size', '—')} profiles)."))
                 else:
-                    st.caption(t("Percentiles non disponibles.", "Percentiles not available."))
+                    st.caption(t("Percentiles non calculés : moins de 900 minutes jouées dans les données ouvertes.",
+                                 "No percentiles: fewer than 900 minutes played in the open data."))
 
             col_off, col_def = st.columns(2)
             with col_off:

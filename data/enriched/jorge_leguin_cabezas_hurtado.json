@@ -1,5 +1,12 @@
 {
+  "player_name": "Jorge Leguín Cabezas Hurtado",
+  "player_id": 261627,
+  "position": "Right Center Midfield",
   "matches_analyzed": 1,
+  "minutes_played": 17,
+  "competitions": [
+    "MLS 2023"
+  ],
   "goals": 0,
   "xg_total": 0.0,
   "xg_per90": 0.0,
@@ -14,20 +21,21 @@
   "pass_completion_pct": 100.0,
   "progressive_passes": 0,
   "progressive_passes_per90": 0.0,
-  "passes_final_third": 2,
-  "passes_final_third_per90": 2.0,
+  "passes_final_third": 0,
+  "passes_final_third_per90": 0.0,
   "progressive_carries": 0,
   "progressive_carries_per90": 0.0,
-  "carry_distance_total": 12.1,
-  "carry_distance_per90": 12.1,
+  "carry_distance_total": 11,
+  "carry_distance_per90": 58.17,
   "pressures": 4,
-  "pressures_per90": 4.0,
+  "pressures_per90": 20.99,
   "duels_total": 0,
   "duels_won": 0,
-  "duel_win_pct": 0.0,
+  "duel_win_pct": null,
   "interceptions": 0,
   "interceptions_per90": 0.0,
+  "tackles": 0,
+  "tackles_per90": 0.0,
   "ball_recoveries": 0,
-  "ball_recoveries_per90": 0.0,
-  "player_name": "Jorge Leguín Cabezas Hurtado"
+  "ball_recoveries_per90": 0.0
 }

@@ -1,5 +1,12 @@
 {
+  "player_name": "Rafael Jesús Navarro Mazuelos",
+  "player_id": 6900,
+  "position": "Right Wing Back",
   "matches_analyzed": 1,
+  "minutes_played": 8,
+  "competitions": [
+    "La Liga 2016/17"
+  ],
   "goals": 0,
   "xg_total": 0.0,
   "xg_per90": 0.0,
@@ -14,20 +21,21 @@
   "pass_completion_pct": 100.0,
   "progressive_passes": 0,
   "progressive_passes_per90": 0.0,
-  "passes_final_third": 1,
-  "passes_final_third_per90": 1.0,
+  "passes_final_third": 0,
+  "passes_final_third_per90": 0.0,
   "progressive_carries": 0,
   "progressive_carries_per90": 0.0,
-  "carry_distance_total": 6.0,
-  "carry_distance_per90": 6.0,
+  "carry_distance_total": 5,
+  "carry_distance_per90": 61.63,
   "pressures": 4,
-  "pressures_per90": 4.0,
+  "pressures_per90": 45.0,
   "duels_total": 0,
   "duels_won": 0,
-  "duel_win_pct": 0.0,
+  "duel_win_pct": null,
   "interceptions": 0,
   "interceptions_per90": 0.0,
+  "tackles": 0,
+  "tackles_per90": 0.0,
   "ball_recoveries": 0,
-  "ball_recoveries_per90": 0.0,
-  "player_name": "Rafael Jesús Navarro Mazuelos"
+  "ball_recoveries_per90": 0.0
 }
